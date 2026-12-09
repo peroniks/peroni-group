@@ -1,6 +1,5 @@
 import React from "react";
 import { Page, Text, View, Document as PDFDocument, StyleSheet, pdf } from "@react-pdf/renderer";
-import { siteConfig } from "@/lib/config";
 
 export interface ChemicalComposition {
   c?: string;
@@ -169,7 +168,7 @@ const MTCDocument = ({ certificate }: PDFProps) => {
       <Page size="A4" style={styles.page}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>MATERIAL TEST CERTIFICATE EN 10204 3.1</Text>
+          <Text style={styles.headerTitle}>MATERIAL TEST CERTIFICATE</Text>
         </View>
 
         {/* Certificate Info Grid */}
@@ -259,13 +258,9 @@ const MTCDocument = ({ certificate }: PDFProps) => {
         {/* Footer */}
         <View style={styles.footer}>
           <Text>Certificate: {certificate.certificateNumber} | Heat Number: {certificate.heatNumber}</Text>
-          <Text style={{ marginTop: 2, fontSize: 7, color: "#475569" }}>
-            Verification URL: {siteConfig.verificationPortalUrl}?heat={certificate.heatNumber}
-          </Text>
           <Text style={{ marginTop: 3, fontSize: 7 }}>
             This certificate was generated electronically from the verified Quality Control Database.
           </Text>
-          <Text style={{ fontSize: 7 }}>Standard: EN 10204:2004 Type 3.1 - Inspection Certificate</Text>
         </View>
       </Page>
     </PDFDocument>
